@@ -12,11 +12,13 @@
 }
 
 
-:: Action {"position":"3600,800","size":"100,100"}
+:: Action {"position":"4200,1300","size":"100,100"}
+(set: $shotAndMissed to $tookShot is true and $focus <= 0)BANG.
+
 I squeeze the trigger, and a single shot rings out.
 Everyone in a two hundred foot radius flinches.
 
-(if: $tookShot is false or $focus <= 0)[(if: $focus <= 0)[But as I pull the trigger, my eyes darted over to the little girl, so sweet and innocent, uncorrupted by the world. It's only for the briefest of milliseconds, but that's all it takes.
+(if: $tookShot is false or $shotAndMissed)[(if: $shotAndMissed)[But as I pull the trigger, my eyes darted over to the little girl, so sweet and innocent, uncorrupted by the world. It's only for the briefest of milliseconds, but that's all it takes.
 
 ]The shot misses the man cleanly. The concrete path in front of him explodes as the bullet strikes it.](else:)[His body ragdolls as the impact of the shot throws him five or six feet forward.
 
@@ -25,7 +27,7 @@ I see the child.]
 [[Continue...->Aftermath]]
 
 
-:: Aftermath {"position":"3800,800","size":"100,100"}
+:: Aftermath {"position":"4400,1300","size":"100,100"}
 (if: $tookShot is false or $focus <= 0)[Without a second's hesitation, the man grabs his daughter and breaks for the SUV he arrived in. He nearly rips the door off its hinges, throws his daughter inside, and leaps in after her.
 
 The SUV takes off and I quickly lose visual.](else:)[
@@ -42,19 +44,17 @@ I read the words off her lips.
 [[My phone buzzes.|MissionResult]]
 
 
-:: CallBoss {"position":"2400,800","size":"100,100"}
-I pull back from my rifle for the first time in fifteen minutes, pull out my phone, and dial Boss.
+:: BossCallsYou {"position":"2400,400","size":"100,100"}
+I start to squeeze the trigger all the way down.
 
-It rings.
-It rings again.
-It rings a third time, and then...
+But my phone rings.
 
-Silence.
+Ugh, who the f-...? Oh.
 
-[[Boss?->PhoneCall1]]
+[[It's... Boss...|VCall1]]
 
 
-:: FinalDecision {"position":"3400,800","size":"100,100"}
+:: FinalDecision {"position":"3700,1600","size":"100,100"}
 I focus back up into the scope of my rifle. It's now or never.
 (if: $doubt >= 3)[
 ...But I just can't bring myself to do it. Not in front of a child. Fuck.
@@ -80,52 +80,83 @@ I focus back up into the scope of my rifle. It's now or never.
 ]
 
 
-:: Focus {"position":"1200,800","size":"100,100"}
+:: Focus {"position":"1400,800","size":"100,100"}
 I try to slow my breathing and focus, though the sizzling air is working tirelessly against me. Checking my pulse, it's a tad higher than the ideal sixty beats per minute, instead hovering at around seventy-five. Damn.
 
 [[Can't screw this one up, Rohan.|TimeCheck]]
 
 
-:: Height {"position":"1200,1000","size":"100,100"}
-I look down toward the asphalt grid below. It's a long way down. Thirty stories at least. Not great. I'd like to avoid a repeat of Budapest if possible. Shit got out of hand real quick back then.
+:: GrabPhone {"position":"2000,1100","size":"100,100"}
+I pull back from my rifle for the first time in fifteen minutes and pull out my phone, but I stare at it instead of dialing. Is this really necessary...?
+
+(link: "No, it isn't. She trusts me.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "IndecisivePassive")
+]
+(link: "Yeah, better safe than sorry.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "YouCallBoss")
+]
+
+(if: false)[
+	[[YouCallBoss]][[IndecisivePassive]]
+]
+
+
+:: Height {"position":"1400,1000","size":"100,100"}
+I look down toward the asphalt grid below. It's a long way down. Thirty stories, at least. Not ideal. Same way Budapest started...
+
+...No, I can't afford to think about that right now.
 
 [[Continue...|TimeCheck]]
 
 
-:: Indecisive {"position":"2200,600","size":"100,100"}
-I start applying pressure to the trigger, but someting stops me from pulling it all the way.
+:: IndecisivePassive {"position":"2200,1000","size":"100,100"}
+Right, she trusted me with the job. I move to put my phone away, but then I remember Budapest again. I acted without getting clarification then too. Shit.
 
-This doesn't feel right.
-
-(link: "Shake it off and squeeze.")[
-	(set: $tookShot to true)
-    (goto: "Action")
+(link: "This is different. I've learned since then, it's fine.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "BossCallsYou")
 ]
-(link: "I really should call Boss.")[
-	(set: $focus to $focus - 1)
-    (goto: "CallBoss")
+(link: "Fuck. Yeah, I'll call her. Nothing left to chance.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "YouCallBoss")
+]
+
+
+(if: false)[
+	[[BossCallsYou]][[YouCallBoss]]
+]
+
+
+:: IndecisiveViolent {"position":"2200,600","size":"100,100"}
+I start applying pressure to the trigger, but I stop myself half-way.
+
+This doesn't feel right. Ugh. Fuck. This is starting to feel like Budapest all over again.
+
+(link: "No, I'm doing this. Shake it off and squeeze.")[
+    (goto: "BossCallsYou")
+]
+(link: "I really should call Boss. Better safe than sorry.")[
+    (goto: "YouCallBoss")
 ]
 
 (if: false)[
-	[[Action]][[CallBoss]]
+	[[BossCallsYou]][[YouCallBoss]]
 ]
 
 
-:: Meandering {"position":"1600,800","size":"100,100"}
-Minutes pass, and while waiting I notice all the parkgoers happily going about their day. Some are with their partners, some are pushing strollers, and some are sitting sipping iced tea. Pity. None of them have any idea that the entire park is about to be an active crime scene. Oh well, used to be me. Before all this.
-
-And as if on cue, the red SUV pulls up to the park. The left rear passenger door opens, and out steps our man. I lock my aim to his forehead as he walks around the vehicle. Easy shot. But then, he opens the right rear passenger door, and...
-
-[[What the hell...?|Twist]] 
-
-
-:: MissionResult {"position":"4000,800","size":"100,100"}
+:: MissionResult {"position":"4600,1300","size":"100,100"}
 A single text message. It's from Boss.
 
 (if: $tookShot is false or $focus <= 0)[(text-colour:red)["You disappoint me. We're done."]](else:)[(text-colour:red)["Excellent work. Drinks are on me tonight. 9pm. You know the spot."]]
 
 
-:: PhoneCall1 {"position":"2600,800","size":"100,100"}
+:: PCall1 {"position":"2600,1200","size":"100,100"}
+
+
+
+:: PhoneCall1 {"position":"2900,1600","size":"100,100"}
 A cold woman's voice responds.
 
 (text-colour:red)["Is it done?"]
@@ -134,19 +165,19 @@ A cold woman's voice responds.
 [[There's a complication->PhoneCall2B]]
 
 
-:: PhoneCall2A {"position":"2800,700","size":"100,100"}
+:: PhoneCall2A {"position":"3100,1500","size":"100,100"}
 (text-colour:red)["And why not?"]
 
 [[Guy brought his fucking daughter along->PhoneCall3]]
 
 
-:: PhoneCall2B {"position":"2800,900","size":"100,100"}
+:: PhoneCall2B {"position":"3100,1700","size":"100,100"}
 (text-colour:red)["What could possibly be so complicated about putting a bullet through his skull?"]
 
 [[Guy brought his fucking daughter along->PhoneCall3]]
 
 
-:: PhoneCall3 {"position":"3000,800","size":"100,100"}
+:: PhoneCall3 {"position":"3300,1600","size":"100,100"}
 (text-colour:red)["And? I pay you to kill people, not run a daycare. That's how this works, remember? I give you names of people, those people die, and the Department gives you money."]
 
 (text-colour:red)["Take the shot, Rohan. This is the job."]
@@ -166,7 +197,7 @@ A cold woman's voice responds.
 
 
 
-:: PhoneCall4A {"position":"3200,700","size":"100,100"}
+:: PhoneCall4A {"position":"3500,1500","size":"100,100"}
 (text-colour:red)["Your bonus is that you remain employed with us."]
 
 The line goes dead.
@@ -174,7 +205,7 @@ The line goes dead.
 [[Fuck.->FinalDecision]]
 
 
-:: PhoneCall4B {"position":"3200,900","size":"100,100"}
+:: PhoneCall4B {"position":"3500,1700","size":"100,100"}
 (text-colour:red)["You of all people should know things don't always go according to plan. After Budapest, I thought you'd have learned how to adapt when that happens."]
 
 (text-colour:red)["This is our one shot. You either get him today or he's in the wind."]
@@ -184,7 +215,7 @@ The line goes dead.
 [[Fuck.->FinalDecision]]
 
 
-:: Scenario {"position":"1000,800","size":"100,100"}
+:: Scenario {"position":"1200,800","size":"100,100"}
 (set: $focus to 2)(set: $doubt to 0)(set: $tookShot to false)I lie prone on the rooftop, my back to the sky, and the scorching summer sun reveals itself from behind the clouds once again. A few beads of sweat streak down the back of my neck as I fiddle with the scope of my rifle.
 
 (link: "Wipe the sweat away")[
@@ -197,6 +228,7 @@ The line goes dead.
 ]
 (link: "Check height")[
 	(set: $focus to $focus - 1)
+    (set: $focus to $doubt + 1)
     (goto: "Height")
 ]
 
@@ -205,53 +237,239 @@ The line goes dead.
 ]
 
 
-:: TakeAim {"position":"2000,600","size":"100,100"}
-Fuck it, orders are orders. This is the mission. This is the job. Guy wants his daughter to see his head pop like a tomato thrown against a wall? Not my problem.
+:: TakeAim {"position":"2000,500","size":"100,100"}
+Fuck it, orders are orders. This is the mission. This is the job. Guy wants his daughter to see his head pop like a pimple? Not my problem.
 
 I take deadly aim and a deep breath.
 
-(link: "Pull the trigger")[
-	(set: $tookShot to true)
-    (goto: "Action")
+(link: "Squeeze the trigger")[
+	(set: $doubt to $doubt - 1)
+    (goto: "BossCallsYou")
 ]
 (link: "No, wait")[
 	(set: $doubt to $doubt + 1)
-    (goto: "Indecisive")
+    (goto: "IndecisiveViolent")
 ]
 
 (if: false)[
-	[[Action]][[Indecisive]]
+	[[BossCallsYou]][[IndecisiveViolent]]
 ]
 
 
-:: TimeCheck {"position":"1400,800","size":"100,100"}
+:: TimeCheck {"position":"1600,800","size":"100,100"}
 I glance briefly at my watch before I park my gaze back within my scope. It should be any moment now. One more name off the list.
 
-[[Continue->Meandering]] 
+The minutes tick by, and while waiting I notice all the parkgoers happily going about their day. Some are with their partners, some are pushing strollers, and some are sitting sipping iced tea. Pity. None of them have any idea that the entire park is about to be an active crime scene.
+
+(link: "Forget them. They don't matter.")[
+	(set: $focus to $focus + 1)
+    (set: $doubt to $doubt - 1)
+    (goto: "Twist")
+]
+(link: "Damn. This won't be clean. Not by a long shot.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "Twist")
+]
+(link: "Funny. Used to be me. Before all this...")[
+	(set: $focus to $focus - 1)
+    (set: $focus to $doubt + 1)
+    (goto: "Twist")
+]
+
+(if: false)[
+	[[Twist]]
+]
 
 
 :: Twist {"position":"1800,800","size":"100,100"}
+At last, the red SUV pulls up to the park. The left rear passenger door opens, and out steps our man. I lock my aim to his forehead as he walks around the vehicle. Easy shot. But then, he opens the right rear passenger door, and...
+
 ...A child steps out of the vehicle. A little girl, no older than eight by the look of it. She's wearing a bright pink shirt with a yellow star on the front, navy blue jeans that drop below her ankles, and a matching denim jacket, falling equally far beyond her wrists.
 
 She runs to the man who picks her up and, with a smile, squeezes her tight before putting her back down. He takes her hand and they start walking.
 
-Son of a bitch brought his daughter to his own assassination.
+I'm going to assassinate this guy in front of his kid daughter.
 
 (link: "Focus up and aim")[
+	(set: $firstInstinct to "shoot")
 	(set: $doubt to $doubt - 1)
     (goto: "TakeAim")
 ]
 (link: "Call this in to Boss")[
+	(set: $firstInstinct to "hesitate")
 	(set: $doubt to $doubt + 1)
-    (goto: "CallBoss")
+    (goto: "GrabPhone")
 ]
 
 (if: false)[
-	[[TakeAim]][[CallBoss]]
+	[[TakeAim]][[GrabPhone]]
 ]
 
 
-:: Wipe {"position":"1200,600","size":"100,100"}
+:: VCall1 {"position":"2600,400","size":"100,100"}
+(text-colour:red)["Rohan. Don't. What the hell do you think you're doing?"]
+
+(link: "Taking the shot.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "VCall2")
+]
+(link: "Hanging up. No distractions.")[
+	(set: $focus to $focus + 1)
+    (goto: "VCall2")
+]
+(if: $doubt > 2)[(link: "Since when do you hesitate?")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall2")
+]]
+(link: "(Say nothing)")[
+	(set: $doubt to $doubt + 1)
+    (set: $focus to $focus - 1)
+    (goto: "VCall2")
+]
+
+(if: false)[
+	[[VCall2]]
+]
+
+
+:: VCall2 {"position":"2800,400","size":"100,100"}
+(text-colour:red)["Don't give me that. You're really going to do this in front of his daughter? That's cold, even for you."]
+
+(link: "She changes nothing.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "VCall3")
+]
+(link: "Then call it off.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall3")
+]
+(if: $focus >= 3)[(link: "His what? I didn't mention a daughter.")[
+	(set: $doubt to $doubt + 1)
+    (set: $focus to $focus + 1)
+    (set: $daughter to true)
+    (goto: "VCall3_Pressed")
+]]
+(link: "You should have told me.")[
+	(set: $doubt to $doubt - 1)
+    (set: $focus to $focus + 1)
+    (goto: "VCall3")
+]
+(link: "Don't do this right now, Boss.")[
+    (set: $focus to $focus - 1)
+    (goto: "VCall3")
+]
+
+(if: false)[
+	[[VCall3]][[VCall3_Pressed]]
+]
+
+
+:: VCall3 {"position":"3000,400","size":"100,100"}
+(text-color:red)[You’ve done ugly things, Rohan, but this? She won't remember this, you will.]
+
+(link: "This is the job.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "VCall4")
+]
+(link: "Then why give the order?")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall4")
+](if: $focus >= 3)[
+(link: "You knew about her before I said anything.")[
+	(set: $doubt to $doubt + 1)
+    (set: $focus to $focus + 1)
+    (set: $daughter to true)
+    (goto: "VCall4")
+]]
+(link: "(Say nothing)")[
+	(set: $focus to $focus - 1)
+    (set: $doubt to $doubt + 1)
+    (goto: "VCall4")
+]
+
+(if: false)[
+	[[VCall4]]
+]
+
+
+:: VCall3_Pressed {"position":"3000,200","size":"100,100"}
+(if: $doubt <= 1)[(text-color:red)[He wasn’t alone when he entered the park. The tail updated me. I called the second it mattered.]
+(link: "Fine. Then talk.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "VCall4")
+]
+(link: "You have a tail on him?")[
+	(set: $focus to $focus + 1)
+    (goto: "VCall4")
+]
+(link: "Convenient timing.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall4")
+]](else-if: $doubt <= 3)[(text-color:red)[I have people watching the perimeter, Rohan. You’re there to shoot, not to paint the picture for me.]
+(link: "Then give me the picture.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "VCall4")
+]
+(link: "You should have led with that.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall4")
+]
+(if: $focus > 4)[(link: "You called the moment I settled the shot.")[
+	(set: $watching to true)
+	(set: $doubt to $doubt + 1)
+    (set: $focus to $focus + 1)
+    (goto: "VCall4")
+]]](else:)[(text-color:red)[I knew because I was informed. Because I account for variables. Because unlike you, I don’t freeze when something unexpected enters the frame.]
+(link: "That's not an answer.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall4")
+]
+(if: $focus > 4)[(link: "Who else is watching this?")[
+	(set: $watching to true)
+	(set: $doubt to $doubt + 1)
+    (set: $focus to $focus + 1)
+    (goto: "VCall4")
+]]]
+
+(if: false)[
+	[[VCall4]]
+]
+
+
+:: VCall4 {"position":"3200,400","size":"100,100"}
+(text-color:red)[(if: $doubt > 3)[This is exactly what happened in Budapest. You stop seeing the target and start seeing yourself.](else:)[Rohan, this is exactly how Budapest started -- with you mistaking conviction for clarity.]]
+
+(link: "Don't use Budapest on me.")[
+	(set: $doubt to $doubt + 1)
+    (goto: "VCall4")
+]
+(link: "Then tell me what you want.")[
+	(set: $doubt to $doubt - 1)
+    (goto: "VCall4")
+]
+(link: "I'm looking at the shot, not the past.")[
+	(set: $focus to $focus + 1)
+    (goto: "VCall4")
+](if: $doubt > 4 and $focus > 4)[(link: "...This isn't about him. It's about whether I still listen.")[
+	(set: $doubt to $doubt + 1)
+	(set: $focus to $focus + 1)
+    (goto: "VCall4")
+]]
+
+
+:: Wipe {"position":"1400,600","size":"100,100"}
 I wipe the sweat from my neck and forehead. Much better, but there's more where that came from and it won't take very long. Yuck.
 
-[[I hate this part of the job.|TimeCheck]]
+[[I *hate* this part of the job.|TimeCheck]]
+
+
+:: YouCallBoss {"position":"2400,1200","size":"100,100"}
+I dial Boss's number.
+
+It rings.
+It rings again.
+It rings for a third time, and then...
+
+Silence.
+
+[[Boss?|PCall1]]
