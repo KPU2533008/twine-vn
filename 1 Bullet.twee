@@ -8,40 +8,8 @@
   "format": "Harlowe",
   "format-version": "3.3.9",
   "start": "Scenario",
-  "zoom": 1
+  "zoom": 0.6
 }
-
-
-:: Action {"position":"4200,1300","size":"100,100"}
-(set: $shotAndMissed to $tookShot is true and $focus <= 0)BANG.
-
-I squeeze the trigger, and a single shot rings out.
-Everyone in a two hundred foot radius flinches.
-
-(if: $tookShot is false or $shotAndMissed)[(if: $shotAndMissed)[But as I pull the trigger, my eyes darted over to the little girl, so sweet and innocent, uncorrupted by the world. It's only for the briefest of milliseconds, but that's all it takes.
-
-]The shot misses the man cleanly. The concrete path in front of him explodes as the bullet strikes it.](else:)[His body ragdolls as the impact of the shot throws him five or six feet forward.
-
-I see the child.]
-
-[[Continue...->Aftermath]]
-
-
-:: Aftermath {"position":"4400,1300","size":"100,100"}
-(if: $tookShot is false or $focus <= 0)[Without a second's hesitation, the man grabs his daughter and breaks for the SUV he arrived in. He nearly rips the door off its hinges, throws his daughter inside, and leaps in after her.
-
-The SUV takes off and I quickly lose visual.](else:)[
-Confused, she turns to where the man was just standing.
-As she turns, I get a glimpse of her face. The blood splatter got her good. It's dripping down her face and on to the pavement.
-
-Her shirt and pants, once pink and blue respectively, are now the same deep shade of red.
-
-She looks down at what is now a lifeless corpse.
-I read the words off her lips.
-
-"Daddy?"]
-
-[[My phone buzzes.|MissionResult]]
 
 
 :: BossCallsYou {"position":"2400,400","size":"100,100"}
@@ -54,30 +22,92 @@ Ugh, who the f-...? Oh.
 [[It's... Boss...|VCall1]]
 
 
-:: FinalDecision {"position":"3700,1600","size":"100,100"}
-I focus back up into the scope of my rifle. It's now or never.
-(if: $doubt >= 3)[
-...But I just can't bring myself to do it. Not in front of a child. Fuck.
+:: Breakout {"position":"3800,700","size":"100,100"}
+I stop looking at the target. Instead, I sweep the opposite rooftops.
 
-(link: "Shoot the ground in front of him.")[
-	(set: $tookShot to false)
-    (goto: "Action")
-]](else:)[
-(link: "Take the shot, hit him.")[
-	(set: $tookShot to true)
-    (goto: "Action")
-]
-(link: "Take the shot, miss him.")[
-	(set: $tookShot to false)
-    (goto: "Action")
-]
-]
+Glass catches sunlight for half a second. Not much, but just enough. A glint where no glint should be.
+
+There you are.
+
+The realization lands all at once, clean and cold. The call. The timing. The daughter. The way Boss always has exactly the right lesson ready, no matter which way I lean. This was never just about the man in the park. It was about me.
+
+(text-colour:red)["Rohan."]  
+(text-colour:red)["Finish it."])
+
+I smile, though there's nothing funny in it. Without a word, I make my move. I tear back from the scope, grab the rifle, and roll away from the ledge just as something punches sparks from the concrete where my head was a second ago.
+
+So. That's her answer.
+
+Below, the target shoves his daughter toward the SUV. People are scattering now, screaming without understanding why.
+
+My phone is still live.
+
+(text-colour:red)["You don't want to do this."])
+
+I don't respond -- she doesn't deserve one. I kill the call and rise into a crouch. I move quickly to the stairwell before whoever that is has time to line up another shot, leaving the park, the target, and the shot behind.
+
+For once, I am no longer where she expects me to be.
+
+And that terrifies her.
 
 
+:: Bulldog {"position":"3800,1100","size":"100,100"}
+The rifle bucks against my shoulder.
 
-(if: false)[
-	[[Action]]
-]
+Down below, the body folds fast, like the bones gave up before the rest of him did. The daughter doesn't scream right away. For a second, she just stands there, staring at him like he might still get up if she waits long enough.
+
+I pull back from the scope.
+
+My phone is still at my ear.
+
+(text-colour:red)["Good."]
+
+That's all she says at first. Just that one word, calm and flat and perfectly unbothered.
+
+"I almost didn't."
+
+(text-colour:red)["But you did."]
+
+A siren starts up somewhere in the distance. The park begins to move all at once, people shouting, running, gathering around a shape on the pavement.
+
+"I changed my mind."
+
+(text-colour:red)["No, Rohan."]
+(text-colour:red)["You proved you're still mine."]
+
+The line goes quiet. Not dead. Just quiet enough for the words to settle in.
+
+Below, the little girl finally starts to cry.
+
+
+:: Catastrophe {"position":"3800,900","size":"100,100"}
+I fire before I've really decided to.
+
+It's reflex more than judgment. Pressure, noise, muscle memory. The kind of shot that happens because something in me can't stand the not-knowing anymore.
+
+The crack rolls across the park. The man jerks sideways.
+
+... And so does the little girl.
+
+For half a second, my brain refuses to understand what I just saw. The two of them hit the pavement in a tangle of motion and red, and the whole world narrows down to the one thing I was never supposed to do.
+
+"No."
+
+I lean back into the scope like looking harder can change it. It can't.
+
+People are screaming now. They enter one ear and exit the other. Someone grabs the kid. Someone else drops to their knees beside what was once my target. I can't tell whose blood is whose. I want to look away, turn away, run away, anything. I can't. My eyes, my body, everything, frozen to my handiwork.
+
+My phone hasn't moved from my ear.
+
+Boss says nothing.
+
+That silence is worse than anything she could have said.
+
+I lower the rifle with shaking hands.
+
+Budapest, maybe, started with a fall.
+
+This starts with a shot I can never take back.
 
 
 :: Focus {"position":"1400,800","size":"100,100"}
@@ -109,6 +139,36 @@ I look down toward the asphalt grid below. It's a long way down. Thirty stories,
 ...No, I can't afford to think about that right now.
 
 [[Continue...|TimeCheck]]
+
+
+:: Humanity {"position":"3800,1300","size":"100,100"}
+My finger eases off the trigger.
+
+The crosshairs drift off the man's chest, then off him entirely. I lower the rifle just enough to break the illusion that this is still a shot waiting to happen.
+
+Below, he keeps walking. The daughter says something to him. He answers without ever looking up.
+
+My phone is still pressed to my ear.
+
+(text-colour:red)["Rohan."]
+
+I don't answer.
+
+(text-colour:red)["Take the shot."])
+
+I pull the phone away and end the call.
+
+For a long moment I stay there on the rooftop, breathing hard, staring at nothing, waiting for something in me to snap back into place.
+
+It doesn't.
+
+The man reaches the edge of the park with his daughter still holding his hand. An SUV door opens. They get in. The vehicle pulls away into traffic and assimilates into the asphalt sea.
+
+Mission failed.
+
+Maybe.
+
+But for the first time in a long time, the choice was my own.
 
 
 :: IndecisivePassive {"position":"2200,1000","size":"100,100"}
@@ -146,77 +206,177 @@ This doesn't feel right. Ugh. Fuck. This is starting to feel like Budapest all o
 ]
 
 
-:: MissionResult {"position":"4600,1300","size":"100,100"}
-A single text message. It's from Boss.
-
-(if: $tookShot is false or $focus <= 0)[(text-colour:red)["You disappoint me. We're done."]](else:)[(text-colour:red)["Excellent work. Drinks are on me tonight. 9pm. You know the spot."]]
-
-
 :: PCall1 {"position":"2600,1200","size":"100,100"}
+(text-colour:red)["Report. Why aren't I hearing the shot?"]
 
-
-
-:: PhoneCall1 {"position":"2900,1600","size":"100,100"}
-A cold woman's voice responds.
-
-(text-colour:red)["Is it done?"]
-
-[[No->PhoneCall2A]]
-[[There's a complication->PhoneCall2B]]
-
-
-:: PhoneCall2A {"position":"3100,1500","size":"100,100"}
-(text-colour:red)["And why not?"]
-
-[[Guy brought his fucking daughter along->PhoneCall3]]
-
-
-:: PhoneCall2B {"position":"3100,1700","size":"100,100"}
-(text-colour:red)["What could possibly be so complicated about putting a bullet through his skull?"]
-
-[[Guy brought his fucking daughter along->PhoneCall3]]
-
-
-:: PhoneCall3 {"position":"3300,1600","size":"100,100"}
-(text-colour:red)["And? I pay you to kill people, not run a daycare. That's how this works, remember? I give you names of people, those people die, and the Department gives you money."]
-
-(text-colour:red)["Take the shot, Rohan. This is the job."]
-
-(link: "Fine, but I want a bonus for this.")[
-	(set: $focus to $focus - 1)
-    (goto: "PhoneCall4A")
+(link: "Target's on foot. Not alone.")[
+	(set: $focus to $focus + 1)
+	(goto: "PCall2")
 ]
-(link: "Boss, I'm in the business of assassinating people, not traumatizing little girls. This wasn't part of the plan.")[
+(link: "Complication. He brought someone.")[
 	(set: $doubt to $doubt + 1)
-    (goto: "PhoneCall4B")
+	(goto: "PCall2")
+]
+(link: "You left something out.")[
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall2")
+]
+(link: "(Hesitate)")[
+	(set: $focus to $focus - 1)
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall2")
 ]
 
 (if: false)[
-	[[PhoneCall4A]][[PhoneCall4B]]
+	[[PCall2]]
 ]
 
 
+:: PCall2 {"position":"2800,1200","size":"100,100"}
+(text-colour:red)["I don't care about the daughter, Rohan. I care about whether he leaves that park breathing."]
 
-:: PhoneCall4A {"position":"3500,1500","size":"100,100"}
-(text-colour:red)["Your bonus is that you remain employed with us."]
+(link: "The daughter changes things.")[
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall3")
+]
+(link: "You knew about her?")[
+	(set: $focus to $focus + 1)
+	(set: $doubt to $doubt + 1)
+	(set: $daughter to true)
+	(goto: "PCall3_Pressed")
+]
+(link: "Then you should've warned me.")[
+	(set: $focus to $focus + 1)
+	(set: $doubt to $doubt - 1)
+	(goto: "PCall3")
+]
+(link: "So you still want the shot.")[
+	(set: $doubt to $doubt - 1)
+	(goto: "PCall3")
+]
+(if: $focus >= 4)[
+	(link: "Funny. I never said she was his daughter.")[
+		(set: $focus to $focus + 1)
+		(set: $doubt to $doubt + 1)
+		(set: $daughter to true)
+		(goto: "PCall3_Pressed")
+	]
+]
 
-The line goes dead.
+(if: false)[
+	[[PCall3]][[PCall3_Pressed]]
+]
 
-[[Fuck.->FinalDecision]]
+
+:: PCall3 {"position":"3000,1200","size":"100,100"}
+(text-colour:red)["Stop stalling and do your job. He talks, we all go under. The girl is unfortunate, but she's irrelevant."]
+
+(link: "She's relevant to me.")[
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall4")
+]
+(link: "You're asking me to kill him in front of her.")[
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall4")
+]
+(link: "Understood.")[
+	(set: $doubt to $doubt - 1)
+	(goto: "PCall4")
+]
+(link: "(Say nothing)")[
+	(set: $focus to $focus - 1)
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall4")
+]
+(if: $focus >= 3)[
+	(link: "You knew she was there before I said enough for you to know that.")[
+		(set: $daughter to true)
+		(set: $focus to $focus + 1)
+		(set: $doubt to $doubt + 1)
+		(goto: "PCall3_Pressed")
+	]
+]
+
+(if: false)[
+	[[PCall4]][[PCall3_Pressed]]
+]
 
 
-:: PhoneCall4B {"position":"3500,1700","size":"100,100"}
-(text-colour:red)["You of all people should know things don't always go according to plan. After Budapest, I thought you'd have learned how to adapt when that happens."]
+:: PCall3_Pressed {"position":"3000,1400","size":"100,100"}
+(if: $doubt <= 1)[
+	(text-colour:red)["The tail updated me. I expected a variable, not a child. That's why you're calling instead of shooting. Now breathe, and finish it."]
+](else-if: $doubt <= 3)[
+	(text-colour:red)["I have eyes on the park. You are one piece of this operation, not the whole of it. Don't confuse surprise with deception."]
+](else:)[
+	(text-colour:red)["Because I'm prepared, Rohan. Because I knew you'd flinch, and because someone on this operation has to be capable of thinking past the first emotional obstacle."]
+]
 
-(text-colour:red)["This is our one shot. You either get him today or he's in the wind."]
+(link: "So you were watching me.")[
+	(set: $watching to true)
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall4")
+]
+(link: "That still doesn't make this clean.")[
+	(set: $doubt to $doubt + 1)
+	(goto: "PCall4")
+]
+(link: "Fine. Then talk me through it.")[
+	(set: $doubt to $doubt - 1)
+	(goto: "PCall4")
+]
+(if: $focus >= 4 and $doubt >= 4)[
+	(link: "This isn't about the shot. It's about whether I still bend.")[
+		(set: $brokeFrame to true)
+		(goto: "Breakout")
+	]
+]
 
-The line goes dead.
+(if: false)[
+	[[PCall4]][[Breakout]]
+]
 
-[[Fuck.->FinalDecision]]
+
+:: PCall4 {"position":"3200,1200","size":"100,100"}
+(if: $doubt <= 1)[
+	(text-colour:red)["Good. Then stop thinking like a civilian and pull the trigger."]
+](else-if: $doubt <= 3)[
+	(text-colour:red)["You called me because some part of you already knows what has to happen. Don't hide behind the girl. Decide."]
+](else:)[
+	(text-colour:red)["Budapest started with this exact weakness. You freeze, you humanize, you drift -- and then someone else pays for it. So either take the shot, or admit you've gone soft."]
+]
+
+(link: "I take the shot.")[
+	(set: $focus to $focus + 1)
+	(set: $doubt to $doubt - 1)
+	(if: $focus >= 3 and $doubt <= 1)[
+		(goto: "Bulldog")
+	]
+	(else:)[
+		(goto: "Catstrophe")
+	]
+]
+(link: "No. He walks.")[
+	(set: $doubt to $doubt + 1)
+	(goto: "Humanity")
+]
+(link: "I can't make this clean.")[
+	(set: $focus to $focus - 1)
+	(set: $doubt to $doubt + 1)
+	(goto: "Humanity")
+]
+(if: $focus >= 4 and $doubt >= 4 and $brokeFrame is true)[
+	(link: "You don't care whether he dies. You care whether I do what I'm told.")[
+		(goto: "Breakout")
+	]
+]
+
+(if: false)[
+	[[Breakout]][[Catastrophe]][[Bulldog]][[Humanity]]
+]
 
 
 :: Scenario {"position":"1200,800","size":"100,100"}
-(set: $focus to 2)(set: $doubt to 0)(set: $tookShot to false)I lie prone on the rooftop, my back to the sky, and the scorching summer sun reveals itself from behind the clouds once again. A few beads of sweat streak down the back of my neck as I fiddle with the scope of my rifle.
+(set: $focus to 2)(set: $doubt to 0)(set: $tookShot to false)(set: $brokeFrame to false)I lie prone on the rooftop, my back to the sky, and the scorching summer sun reveals itself from behind the clouds once again. A few beads of sweat streak down the back of my neck as I fiddle with the scope of my rifle.
 
 (link: "Wipe the sweat away")[
 	(set: $doubt to $doubt + 1)
@@ -228,13 +388,43 @@ The line goes dead.
 ]
 (link: "Check height")[
 	(set: $focus to $focus - 1)
-    (set: $focus to $doubt + 1)
+    (set: $doubt to $doubt + 1)
     (goto: "Height")
 ]
 
 (if: false)[
 	[[Wipe]][[Focus]][[Height]]
 ]
+
+
+:: Subservient {"position":"3800,500","size":"100,100"}
+I let the crosshairs slide off him. The shot doesn't come.
+
+Below, the man keeps walking, unaware. The daughter swings their joined hands between them like this is any other afternoon. Like there isn't a rifle trained on the center of their lives from thirty stories up.
+
+I don't realize how hard I'm breathing until Boss speaks again.
+
+(text-colour:red)["Good."])
+
+The word lands strangely.
+
+Not relieved. Not grateful. Assessed.
+
+"I thought you wanted him dead."
+
+(text-colour:red)["Oh Rohan."])
+(text-colour:red)["All these years. All these missions. All this blood on your hands. And yet you still think so one-dimensionally."])
+
+The park goes on below me. The target reaches the SUV. A rear door opens. He helps the girl inside.
+
+"..."
+"...This was a test..."
+
+The line clicks dead without answer.
+
+I keep staring at the empty shot lane he just walked through, trying to figure out whether I did the right thing, or exactly what she wanted.
+
+I'm not sure which possibility scares me more.
 
 
 :: TakeAim {"position":"2000,500","size":"100,100"}
@@ -272,7 +462,7 @@ The minutes tick by, and while waiting I notice all the parkgoers happily going 
 ]
 (link: "Funny. Used to be me. Before all this...")[
 	(set: $focus to $focus - 1)
-    (set: $focus to $doubt + 1)
+    (set: $doubt to $doubt + 1)
     (goto: "Twist")
 ]
 
@@ -320,8 +510,8 @@ I'm going to assassinate this guy in front of his kid daughter.
 (if: $doubt > 2)[(link: "Since when do you hesitate?")[
 	(set: $doubt to $doubt + 1)
     (goto: "VCall2")
-]]
-(link: "(Say nothing)")[
+]
+](link: "(Say nothing)")[
 	(set: $doubt to $doubt + 1)
     (set: $focus to $focus - 1)
     (goto: "VCall2")
@@ -348,8 +538,8 @@ I'm going to assassinate this guy in front of his kid daughter.
     (set: $focus to $focus + 1)
     (set: $daughter to true)
     (goto: "VCall3_Pressed")
-]]
-(link: "You should have told me.")[
+]
+](link: "You should have told me.")[
 	(set: $doubt to $doubt - 1)
     (set: $focus to $focus + 1)
     (goto: "VCall3")
@@ -394,6 +584,7 @@ I'm going to assassinate this guy in front of his kid daughter.
 
 :: VCall3_Pressed {"position":"3000,200","size":"100,100"}
 (if: $doubt <= 1)[(text-color:red)[He wasn’t alone when he entered the park. The tail updated me. I called the second it mattered.]
+
 (link: "Fine. Then talk.")[
 	(set: $doubt to $doubt - 1)
     (goto: "VCall4")
@@ -437,24 +628,84 @@ I'm going to assassinate this guy in front of his kid daughter.
 
 
 :: VCall4 {"position":"3200,400","size":"100,100"}
-(text-color:red)[(if: $doubt > 3)[This is exactly what happened in Budapest. You stop seeing the target and start seeing yourself.](else:)[Rohan, this is exactly how Budapest started -- with you mistaking conviction for clarity.]]
+(if: $daughter is true or $watching is true)[
+	(text-color:red)["Budapest all over again. You latch onto the wrong detail and forget what matters."]
+](else-if: $doubt > 3)[
+	(text-color:red)["This is exactly what happened in Budapest. You stop seeing the target and start seeing yourself."]
+](else:)[
+	(text-color:red)["Rohan, this is exactly how Budapest started -- with you mistaking conviction for clarity."]
+]
 
 (link: "Don't use Budapest on me.")[
 	(set: $doubt to $doubt + 1)
-    (goto: "VCall4")
+	(goto: "VCall5")
 ]
 (link: "Then tell me what you want.")[
 	(set: $doubt to $doubt - 1)
-    (goto: "VCall4")
+	(goto: "VCall5")
 ]
 (link: "I'm looking at the shot, not the past.")[
 	(set: $focus to $focus + 1)
-    (goto: "VCall4")
-](if: $doubt > 4 and $focus > 4)[(link: "...This isn't about him. It's about whether I still listen.")[
+	(goto: "VCall5")
+]
+(link: "You always have an answer.")[
 	(set: $doubt to $doubt + 1)
+	(goto: "VCall5")
+]
+(if: $doubt > 4 and $focus > 4)[
+	(link: "...This isn't about him. It's about whether I still listen.")[
+		(set: $brokeFrame to true)
+		(set: $doubt to $doubt + 1)
+		(set: $focus to $focus + 1)
+		(goto: "Breakout")
+	]
+]
+
+(if: false)[
+	[[VCall5]]
+]
+
+
+:: VCall5 {"position":"3400,400","size":"100,100"}
+(if: $doubt <= 1)[
+	(text-color:red)["Just listen carefully. Lower the rifle and let him walk."]
+](else-if: $doubt <= 3)[
+	(text-color:red)["You don't have to prove anything to me. Lower the rifle. Let him keep the kid. Walk away from this one clean."]
+](else:)[
+	(text-color:red)["You're shaking, Rohan. I can hear it in your breathing. If you pull now, you'll butcher it. So decide -- are you still a professional, or are you not?"]
+]
+
+(link: "No. I finish what I came here to do.")[
+	(set: $doubt to $doubt - 1)
 	(set: $focus to $focus + 1)
-    (goto: "VCall4")
-]]
+	(if: $doubt <= 1 and $focus >= 3)[
+		(goto: "Witness")
+	]
+	(else:)[
+		(goto: "Catstrophe")
+	]
+]
+(link: "Fine. He walks.")[
+	(set: $doubt to $doubt - 1)
+	(goto: "Subservient")
+]
+(link: "I don't know anymore.")[
+	(set: $doubt to $doubt + 1)
+	(set: $focus to $focus - 1)
+	(goto: "Catastrophe")
+]
+(if: $focus >= 4 and $doubt >= 4 and $brokeFrame is true)[
+	(link: "You're not deciding whether he lives. You're deciding whether I obey.")[
+		(set: $brokeFrame to true)
+		(goto: "Breakout")
+	]
+]
+(if: false)[
+	[[Witness]]
+    [[Subservient]]
+    [[Catastrophe]]
+    [[Breakout]]
+]
 
 
 :: Wipe {"position":"1400,600","size":"100,100"}
@@ -463,13 +714,45 @@ I wipe the sweat from my neck and forehead. Much better, but there's more where 
 [[I *hate* this part of the job.|TimeCheck]]
 
 
+:: Witness {"position":"3800,300","size":"100,100"}
+I exhale.
+
+The shot breaks clean.
+
+The man's body drops immediately, dead before he hits the pavement. A tidy result. Efficient. Professional. The kind of kill they train into your hands until your hands stop feeling like yours.
+
+The daughter turns at the sound.
+
+She sees him on the ground.
+
+Then she looks up. Not at me, not exactly. Just upward. Skybound. Toward the impossible place violence comes from when you're still young enough to think the world has rules.
+
+She's still gripping his hand.
+
+My phone hums against my ear.
+
+Boss doesn't speak. She doesn't need to.
+
+Below, the girl kneels beside her father and puts both hands on him like she thinks she can hold him here.
+
+I keep watching longer than I should.
+
+Long enough to understand that whatever happens to her after today, I'm a part of it now.
+
+I finally pull away from the scope.
+
+The city keeps moving. Traffic. Heat. Sirens. People who have no idea a whole life has just been cut into a before and after.
+
+On the pavement, the girl still stares upward, motionless.
+
+
 :: YouCallBoss {"position":"2400,1200","size":"100,100"}
 I dial Boss's number.
 
-It rings.
-It rings again.
-It rings for a third time, and then...
+The line rings once.
 
-Silence.
+Twice.
+
+Then she picks up.
 
 [[Boss?|PCall1]]
